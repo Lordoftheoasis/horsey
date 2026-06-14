@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galloping Horizon</title>
+    <title> horsey i love you</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -74,7 +74,6 @@ function mulberry32(seed) {
     };
 }
 
-// ─── Day/Night Cycle ─────────────────────────────────────────────────────────
 // Full cycle: 60 seconds real time. 0=noon, 0.5=midnight
 let dayTime = 0.15; // start near sunrise
 const DAY_CYCLE_SPEED = 1 / (60 * 60); // fraction per frame at 60fps
@@ -156,7 +155,7 @@ function initStars() {
     }
 }
 
-// ─── Wind ────────────────────────────────────────────────────────────────────
+//wind
 let windStrength = 0;       // current wind [-1..1], negative=left, positive=right
 let windTarget = 0;
 let windPhase = 0;
@@ -178,7 +177,7 @@ function updateWind(dt, currentSpeed) {
     return windStrength + Math.sin(windPhase) * 0.08;
 }
 
-// ─── Dust Particles ──────────────────────────────────────────────────────────
+// dhulo
 class DustParticle {
     constructor() { this.alive = false; }
     spawn(x, y, speed) {
@@ -226,7 +225,7 @@ function spawnDust(x, y, speed) {
     }
 }
 
-// ─── Cloud ───────────────────────────────────────────────────────────────────
+//badal
 class Cloud {
     constructor(w, h, rng) { this.w = w; this.h = h; this.reset(true, rng); }
     reset(randomX = false, rng = Math.random) {
@@ -253,7 +252,7 @@ class Cloud {
     }
 }
 
-// ─── Bird ────────────────────────────────────────────────────────────────────
+// chaara
 class Bird {
     constructor(w, h, rng) {
         this.w = w; this.h = h;
@@ -282,7 +281,7 @@ class Bird {
     }
 }
 
-// ─── Sunflower ───────────────────────────────────────────────────────────────
+// phool
 class Sunflower {
     constructor(depth, swayOffset) {
         this.baseX = 0; this.baseY = 0;
@@ -367,7 +366,7 @@ class Sunflower {
     }
 }
 
-// ─── Main ────────────────────────────────────────────────────────────────────
+// main
 const canvas = document.getElementById('field');
 const ctx = canvas.getContext('2d');
 const horse = document.getElementById('horse');
@@ -569,7 +568,7 @@ const draw = (offset, nightAmt, currentWind) => {
     }
 };
 
-// ─── Speed ───────────────────────────────────────────────────────────────────
+//speed
 const SPEED_LEVELS = [3, 5, 8, 12, 18];
 let speedLevel = 1;
 const applySpeedLevel = () => {
@@ -583,7 +582,7 @@ window.addEventListener('wheel', (e) => {
 }, { passive: true });
 applySpeedLevel();
 
-// ─── Loop ────────────────────────────────────────────────────────────────────
+//loop
 let lastTime = 0;
 const loop = (time) => {
     const dt = lastTime ? Math.min((time - lastTime) / 16.67, 3) : 1;
@@ -625,7 +624,7 @@ const loop = (time) => {
     requestAnimationFrame(loop);
 };
 
-// ─── Interaction ──────────────────────────────────────────────────────────────
+// buttion
 const handleClick = (clientX, clientY) => {
     for (const sf of sunflowerList) {
         if (Math.hypot(clientX - sf.flower.x, clientY - sf.flower.y) < 80) sf.flower.click();
